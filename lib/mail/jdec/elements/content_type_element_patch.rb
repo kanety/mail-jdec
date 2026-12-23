@@ -8,7 +8,7 @@ module Mail
           # Remove extra trailing semicolon
           string = string.gsub(/;+$/, '')
           # Remove unnecessary space
-          string = string.gsub(/;\s*charset\s+=\s+/i, '; charset=')
+          string = string.gsub(/;\s*(charset|boundary)\s*=\s*/i, '; \1=')
           # Handles name=test
           string = string.gsub(/name\s*=\s*([^"]+?)\s*(;|$)/im) { %Q|name="#{$1}"#{$2}| }
           # Handles name=""test""

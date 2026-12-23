@@ -25,6 +25,12 @@ describe Mail::Jdec do
       expect(mail.charset).to eq("iso-2022-jp")
     end
 
+    it 'removes unnecessary spacing for boundaries' do
+      mail = Mail.read("spec/fixtures/content_type/content_type_boundary_spacing.eml")
+      expect(mail.mime_type).to eq("multipart/mixed")
+      expect(mail.boundary).to eq("--==_mimepart")
+    end
+
     it 'adds unknown if no sub type provided' do
       mail = Mail.read("spec/fixtures/content_type/content_type_wo_sub_type.eml")
       expect(mail.parts[1].filename).to eq("添付ファイル.dat")
